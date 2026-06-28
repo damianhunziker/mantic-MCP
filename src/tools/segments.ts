@@ -69,13 +69,23 @@ export const toolHandlers: Record<string, ToolHandler> = {
 
   async get_segment_contacts(client: MauticApiClient, args: any) {
     const { segmentId, limit, start } = args;
-    const params: any = {};
+
+    const segmentResponse = await client.v1.get(`/segments/${segmentId}`);
+    const segment = segmentResponse.data.list || segmentResponse.data;
+    const alias = segment.alias;
+    if (!alias) {
+      return {
+        content: [{ type: 'text', text: `Could not resolve alias for segment ${segmentId}. Response: ${JSON.stringify(segmentResponse.data)}` }],
+      };
+    }
+
+    const params: any = { search: `segment:${alias}` };
     if (limit) params.limit = Math.min(limit, 200);
     if (start) params.start = start;
 
-    const response = await client.v1.get(`/segments/${segmentId}/contacts`, { params });
+    const response = await client.v1.get('/contacts', { params });
     return {
-      content: [{ type: 'text', text: `Found ${response.data.total} contacts in segment:\n${JSON.stringify(response.data.contacts, null, 2)}` }],
+      content: [{ type: 'text', text: `Found ${response.data.total} contacts in segment ${segmentId} (${alias}):\n${JSON.stringify(response.data.contacts || response.data.list, null, 2)}` }],
     };
   },
 };
