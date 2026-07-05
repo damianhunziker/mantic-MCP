@@ -70,12 +70,31 @@ SMS API classes have been removed in Mautic 7. The `list_sms` and `create_sms` t
 - **delete_contact** - Remove contacts from Mautic
 - **add_contact_to_segment** - Add contacts to specific segments
 
-### Campaign Management (13 tools)
+### Campaign Management (24 tools)
+
+#### Campaign CRUD
 - **list_campaigns** - Get all campaigns with status and statistics
-- **get_campaign** - Get detailed campaign information
-- **create_campaign** - Create new campaigns
+- **get_campaign** - Get detailed campaign information (events, canvas, sources)
+- **create_campaign** - Create new campaigns with metadata
+- **update_campaign** - Update campaign metadata
+- **delete_campaign** - Delete a campaign
+
+#### Granular Event Tools (agent-friendly)
+- **list_event_types** - Discover available event types with their configuration
+- **create_event** - Create a single event in a campaign (handles temp IDs + canvas automatically)
+- **update_event** - Update event properties, trigger settings, etc.
+- **delete_event** - Delete event with optional contact redirect
+- **get_events** - Get all events in a campaign
+
+#### Connection & Canvas Management
+- **connect_events** - Add a connection between two events (with anchor type)
+- **disconnect_events** - Remove a connection between events
+- **get_canvas** - Get the full canvas layout (nodes + connections)
+- **update_canvas** - Replace the entire canvas layout
+
+#### Campaign Automation
 - **add_contact_to_campaign** - Add contacts to campaigns
-- **create_campaign_with_automation** - Create campaigns with full event automation
+- **create_campaign_with_automation** - [LEGACY] Create campaigns with full event automation (use create_event + connect_events instead)
 - **execute_campaign** - Manually execute/trigger campaigns
 - **get_campaign_contacts** - Get contacts in a campaign with their status
 - **clone_campaign** - Clone an existing campaign (Mautic 7)
