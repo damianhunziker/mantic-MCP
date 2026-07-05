@@ -86,15 +86,17 @@ export class MauticApiClient {
 
   private async getAccessToken() {
     try {
-      const response = await axios.post(this.tokenEndpoint, {
-        grant_type: 'client_credentials',
-        client_id: this.clientId,
-        client_secret: this.clientSecret,
-      }, {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-      });
+      const response = await axios.post(this.tokenEndpoint,
+        new URLSearchParams({
+          grant_type: 'client_credentials',
+          client_id: this.clientId,
+          client_secret: this.clientSecret,
+        }),
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        });
 
       this.token = {
         access_token: response.data.access_token,
@@ -115,16 +117,18 @@ export class MauticApiClient {
     }
 
     try {
-      const response = await axios.post(this.tokenEndpoint, {
-        grant_type: 'refresh_token',
-        refresh_token: this.token.refresh_token,
-        client_id: this.clientId,
-        client_secret: this.clientSecret,
-      }, {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-      });
+      const response = await axios.post(this.tokenEndpoint,
+        new URLSearchParams({
+          grant_type: 'refresh_token',
+          refresh_token: this.token.refresh_token,
+          client_id: this.clientId,
+          client_secret: this.clientSecret,
+        }),
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        });
 
       this.token = {
         access_token: response.data.access_token,
@@ -156,10 +160,14 @@ export class MauticApiClient {
    */
   static extractErrorMessage(error: AxiosError): string {
     const data = error.response?.data as any;
+    const fullBody = data ? JSON.stringify(data) : 'no response body';
     return data?.errors?.[0]?.message ||
            data?.error?.message ||
            data?.['hydra:description'] ||
            data?.detail ||
-           error.message;
+           data?.message ||
+           data?.error_description ||
+           data?.validation_errors?.[0]?.message ||
+           `${error.message} — Response body: ${fullBody}`;
   }
 }

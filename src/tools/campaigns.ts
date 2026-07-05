@@ -146,7 +146,7 @@ export const toolDefinitions: ToolDefinition[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        campaignData: { type: 'object', description: 'Campaign JSON data to import' },
+        campaignData: { type: ['object', 'array'], description: 'Campaign JSON data to import. Mautic expects a JSON array of campaign objects.' },
       },
       required: ['campaignData'],
     },
